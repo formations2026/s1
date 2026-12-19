@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MeetRoom — Novaline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="bandeau">
+    <div class="marque"><span class="logo">M</span> MeetRoom <small>Novaline · salles de réunion</small></div>
+    <div id="qui" class="qui" hidden>
+      <span id="qui-nom"></span>
+      <button id="deconnexion" class="discret" type="button">Se déconnecter</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="message" class="message" role="status" hidden></p>
+
+    <!-- ═════ Écran de connexion ═════ -->
+    <section id="ecran-connexion" class="carte etroite" hidden>
+      <h1>Connexion</h1>
+      <form id="form-connexion">
+        <label>Nom
+          <input id="nom" autocomplete="off" required>
+        </label>
+        <label>Mot de passe
+          <input id="mot-de-passe" type="password" required>
+        </label>
+        <button type="submit">Se connecter</button>
+      </form>
+      <p class="aide">Comptes d'essai :<br><code>alice</code> / <code>soleil123</code><br><code>bruno</code> / <code>ballon456</code></p>
+    </section>
+
+    <!-- ═════ L'application, une fois connecté ═════ -->
+    <div id="ecran-application" class="grille" hidden>
+
+      <div class="colonne">
+        <section class="carte">
+          <h2>Réserver une salle</h2>
+          <form id="form-reservation">
+            <label>Salle
+              <select id="salle" required></select>
+            </label>
+            <label>Titre de la réunion
+              <input id="titre" required placeholder="Ex. : Point d'équipe">
+            </label>
+            <div class="deux">
+              <label>Début
+                <input id="debut" type="time" value="10:30" required>
+              </label>
+              <label>Fin
+                <input id="fin" type="time" value="11:30" required>
+              </label>
+            </div>
+            <button type="submit">Réserver</button>
+          </form>
+        </section>
+
+        <section class="carte">
+          <h2>L'équipe</h2>
+          <ul id="equipe" class="equipe"></ul>
+        </section>
+
+        <section class="carte">
+          <h2>Zone administrateur</h2>
+          <p class="aide">Vider toutes les réservations de la journée affichée.</p>
+          <form id="form-admin">
+            <label>Code administrateur
+              <input id="code-admin" type="password" autocomplete="off" required>
+            </label>
+            <button type="submit" class="danger">Vider la journée</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="carte">
+        <div class="entete-liste">
+          <h2>Réservations</h2>
+          <label class="en-ligne">Jour
+            <input id="jour" type="date" required>
+          </label>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Salle</th><th>Horaire</th><th>Réunion</th><th>Réservé par</th><th></th></tr>
+          </thead>
+          <tbody id="reservations"></tbody>
+        </table>
+        <p id="aucune" class="aide" hidden>Aucune réservation ce jour-là.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

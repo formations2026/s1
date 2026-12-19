@@ -1,0 +1,13 @@
+{
+  "name": "meetroom-simple",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MeetRoom, version simple : réservation de salles en HTML, CSS et JavaScript, pour apprendre à travailler avec un assistant de code.",
+  "scripts": {
+    "start": "node demarrer.js",
+    "verifier": "node verifier.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

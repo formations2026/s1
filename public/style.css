@@ -1,0 +1,128 @@
+/* style.css — l'apparence de MeetRoom. Rien de sensible ici : uniquement des couleurs et des tailles. */
+
+:root {
+  --fond: #f3f0e8;
+  --carte: #ffffff;
+  --encre: #1c2530;
+  --gris: #5d6875;
+  --trait: #dcd6c8;
+  --accent: #0e6b6b;
+  --accent-fonce: #0a5252;
+  --rouge: #a8281f;
+  --vert: #1c6a3a;
+}
+
+* { box-sizing: border-box; }
+
+/* Un élément marqué « hidden » reste caché, quel que soit son style. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--encre);
+  background: var(--fond);
+}
+
+/* ── Bandeau du haut ── */
+.bandeau {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px;
+  background: var(--encre);
+  color: #fff;
+}
+.marque { font-size: 20px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.marque small { font-weight: 400; font-size: 14px; color: #b9c2cc; margin-left: 6px; }
+.logo {
+  display: inline-grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-weight: 700;
+}
+.qui { display: flex; align-items: center; gap: 14px; font-size: 15px; }
+
+/* ── Mise en page ── */
+main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 48px; }
+.grille { display: grid; grid-template-columns: 360px 1fr; gap: 22px; align-items: start; }
+.colonne { display: grid; gap: 22px; }
+@media (max-width: 860px) { .grille { grid-template-columns: 1fr; } }
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: 10px;
+  padding: 20px 22px;
+  overflow-x: auto;
+}
+.carte.etroite { max-width: 420px; margin: 48px auto; }
+
+h1, h2 { margin: 0 0 14px; line-height: 1.2; }
+h1 { font-size: 24px; }
+h2 { font-size: 19px; }
+
+/* ── Formulaires ── */
+form { display: grid; gap: 12px; }
+label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; color: var(--gris); }
+label.en-ligne { display: flex; align-items: center; gap: 8px; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+input, select {
+  font: inherit;
+  color: var(--encre);
+  padding: 9px 11px;
+  border: 1px solid #bdb6a6;
+  border-radius: 7px;
+  background: #fff;
+  width: 100%;
+}
+label.en-ligne input { width: auto; }
+input:focus, select:focus, button:focus-visible { outline: 3px solid #8fc7c7; outline-offset: 1px; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { background: var(--accent-fonce); }
+button.danger { background: var(--rouge); }
+button.danger:hover { background: #8a1f18; }
+button.discret {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 500;
+}
+button.discret:hover { background: rgba(127, 127, 127, 0.15); }
+
+/* ── Messages ── */
+.message { margin: 0 0 18px; padding: 12px 16px; border-radius: 8px; font-weight: 600; }
+.message.ok { background: #dff1e5; color: var(--vert); border: 1px solid #a9d6b8; }
+.message.erreur { background: #fbe3e0; color: var(--rouge); border: 1px solid #eab1ab; }
+
+.aide { color: var(--gris); font-size: 14px; margin: 12px 0 0; }
+form + .aide, .aide + form { margin-top: 12px; }
+code { background: #ece8dd; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+
+/* ── Tableau des réservations ── */
+.entete-liste { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+.entete-liste h2 { margin: 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--trait); vertical-align: middle; }
+th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gris); }
+td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td:last-child { text-align: right; }
+
+/* ── L'équipe ── */
+.equipe { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.equipe li { padding: 6px 10px; background: #f6f3ec; border-radius: 6px; text-transform: capitalize; }
